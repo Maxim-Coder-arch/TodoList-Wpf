@@ -1,0 +1,111 @@
+﻿<Window x:Class="TodoList.EditTaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Редактирование задачи" 
+        Height="480" 
+        Width="450"
+        Background="Transparent"
+        WindowStyle="None"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        AllowsTransparency="True">
+
+    <Grid>
+        <Grid>
+            <Grid.Effect>
+                <BlurEffect Radius="10" KernelType="Gaussian"/>
+            </Grid.Effect>
+        </Grid>
+
+        <Border Background="White" 
+                CornerRadius="8" 
+                Margin="10"
+                Effect="{StaticResource MaterialDesignElevationShadow4}">
+
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" 
+                               Text="РЕДАКТИРОВАНИЕ ЗАДАЧИ" 
+                               FontWeight="Bold"
+                               Foreground="#2c3e50"
+                               VerticalAlignment="Center"/>
+
+                    <Button Grid.Column="1" 
+                            Command="{Binding CancelCommand}"
+                            Style="{StaticResource MaterialDesignFlatButton}"
+                            Width="30" 
+                            Height="30">
+                        <materialDesign:PackIcon Kind="Close" Width="18" Height="18"/>
+                    </Button>
+                </Grid>
+
+                <TextBox Grid.Row="1" 
+                         Text="{Binding Title}"
+                         materialDesign:HintAssist.Hint="Название задачи"
+                         Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                         Margin="0,10,0,10"/>
+
+                <TextBox Grid.Row="2" 
+                         Text="{Binding Description}"
+                         materialDesign:HintAssist.Hint="Описание"
+                         Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                         TextWrapping="Wrap"
+                         MinHeight="80"
+                         MaxHeight="120"
+                         VerticalScrollBarVisibility="Auto"
+                         Margin="0,0,0,15"/>
+
+                <ComboBox Grid.Row="3" 
+                          SelectedItem="{Binding Priority}"
+                          materialDesign:HintAssist.Hint="Приоритет"
+                          Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                          Margin="0,0,0,15">
+                    <ComboBoxItem>Высокий</ComboBoxItem>
+                    <ComboBoxItem>Средний</ComboBoxItem>
+                    <ComboBoxItem>Низкий</ComboBoxItem>
+                </ComboBox>
+
+                <ComboBox Grid.Row="4" 
+                          SelectedItem="{Binding Status}"
+                          materialDesign:HintAssist.Hint="Статус"
+                          Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                          Margin="0,0,0,25">
+                    <ComboBoxItem>Не выполнена</ComboBoxItem>
+                    <ComboBoxItem>Выполнена</ComboBoxItem>
+                </ComboBox>
+                
+                <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Отмена" 
+                            Command="{Binding CancelCommand}"
+                            Style="{StaticResource MaterialDesignFlatButton}"
+                            Margin="0,0,10,0"/>
+
+                    <Button Content="Сохранить" 
+                            Command="{Binding SaveCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Background="#27ae60"
+                            Foreground="White"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
